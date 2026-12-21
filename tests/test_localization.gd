@@ -32,7 +32,7 @@ func test_scripts_nao_usam_chave_inexistente() -> void:
 	while not f.eof_reached():
 		var row := f.get_csv_line()
 		known[row[0]] = true
-	var re := RegEx.create_from_string("\"((?:MENU|PAUSE|HUD|DLG|NAME)_[A-Z0-9_]+)\"")
+	var re := RegEx.create_from_string("\"((?:MENU|PAUSE|HUD|DLG|NAME|VIS)_[A-Z0-9_]+)\"")
 	for dir in ["res://scenes", "res://scripts", "res://data/dialogos"]:
 		for path in _files(dir):
 			if not (path.ends_with(".tscn") or path.ends_with(".gd") or path.ends_with(".json")):

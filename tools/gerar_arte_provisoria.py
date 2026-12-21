@@ -172,6 +172,47 @@ def portrait(name, base):
     return im
 
 
+def stack_relicario(size=24, slices=14):
+    """Relicário de latão em fatias (sprite stacking), do chão para cima."""
+    sheet = Image.new("RGBA", (size * slices, size), TRANSP)
+    for i in range(slices):
+        im = Image.new("RGBA", (size, size), TRANSP)
+        d = ImageDraw.Draw(im)
+        if i < 2:  # base de bronze
+            d.rectangle([2, 4, size - 3, size - 5], fill=BRONZE)
+        elif i < 10:  # corpo de madeira com cantos de latão
+            d.rectangle([3, 5, size - 4, size - 6], fill=(92, 60, 38, 255))
+            for (x, y) in [(3, 5), (size - 4, 5), (3, size - 6), (size - 4, size - 6)]:
+                d.rectangle([x - 1, y - 1, x + 1, y + 1], fill=LATAO)
+            if i in (5, 6):
+                d.rectangle([3, 5, size - 4, size - 6], outline=LATAO)
+        elif i < 13:  # tampa
+            inset = i - 9
+            d.rectangle([2 + inset, 4 + inset, size - 3 - inset, size - 5 - inset], fill=LATAO)
+        else:  # cruz no topo
+            d.rectangle([size // 2 - 1, 7, size // 2, size - 8], fill=OURO)
+            d.rectangle([7, size // 2 - 1, size - 8, size // 2], fill=OURO)
+        sheet.paste(im, (i * size, 0))
+    return sheet
+
+
+def stack_coluna(size=20, slices=40):
+    """Coluna art déco em fatias, para comparar com o pilar desenhado à mão."""
+    sheet = Image.new("RGBA", (size * slices, size), TRANSP)
+    c = size // 2
+    for i in range(slices):
+        im = Image.new("RGBA", (size, size), TRANSP)
+        d = ImageDraw.Draw(im)
+        if i < 3 or i > slices - 4:
+            d.rectangle([1, 1, size - 2, size - 2], fill=LATAO if i > slices - 4 else BRONZE)
+        else:
+            r = 6 if i % 6 else 7
+            d.ellipse([c - r, c - r, c + r - 1, c + r - 1], fill=PERGAMINHO)
+            d.ellipse([c - r, c - r, c + r - 1, c + r - 1], outline=(196, 182, 150, 255))
+        sheet.paste(im, (i * size, 0))
+    return sheet
+
+
 def light_texture(size=256):
     im = Image.new("RGBA", (size, size), TRANSP)
     px = im.load()
@@ -200,6 +241,10 @@ def main():
     portrait("CELLO", (38, 40, 48, 255)).save(out("assets/retratos/cello.png"))
     portrait("PAULO", (60, 64, 80, 255)).save(out("assets/retratos/paulo.png"))
     light_texture().save(out("assets/luz/luz_suave.png"))
+    stack_relicario().save(out("assets/stacks/relicario_stack14.png"))
+    stack_coluna().save(out("assets/stacks/coluna_stack40.png"))
+    # exemplo para a pasta de testes (o jogador pode apagar)
+    stack_relicario().save(out("teste_visual/exemplo_relicario_stack14.png"))
     print("arte provisória gerada")
 
 
