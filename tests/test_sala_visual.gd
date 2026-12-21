@@ -77,3 +77,27 @@ func test_sala_carrega_arquivos_da_pasta() -> void:
 	assert_true(sala.dialogue_box.is_open(), "caixa de diálogo não abriu")
 	sala.queue_free()
 	await physics_frames(2)
+
+
+func test_controles_de_toque_movem_o_personagem() -> void:
+	var tc = load("res://scenes/ui/touch_controls.tscn").instantiate()
+	tc.force_visible = true
+	tree.root.add_child(tc)
+	assert_true(Settings.touch_mode)
+	tc.set_stick(Vector2(1, 0))
+	assert_true(Input.is_action_pressed("move_right"), "analógico não apertou move_right")
+	assert_false(Input.is_action_pressed("move_left"))
+	tc.set_stick(Vector2(0.05, 0))
+	assert_false(Input.is_action_pressed("move_right"), "zona morta não funcionou")
+	assert_eq(tc.find_children("*", "TouchScreenButton", false, false).size(), 4)
+	tc.queue_free()
+	await physics_frames(1)
+	Settings.touch_mode = false
+
+
+func test_arrastar_png_copia_para_a_pasta() -> void:
+	var dir := ProjectSettings.globalize_path(TMP)
+	var src := ProjectSettings.globalize_path("user://arrastado_anim2.png")
+	_png(src, 32, 16)
+	assert_eq(AssetFolder.import_files(PackedStringArray([src, "/nao/existe.txt"]), dir), 1)
+	assert_true(FileAccess.file_exists(dir.path_join("arrastado_anim2.png")))

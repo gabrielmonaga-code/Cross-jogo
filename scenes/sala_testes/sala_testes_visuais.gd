@@ -80,6 +80,10 @@ func _ready() -> void:
 	_apply_light_color()
 	_update_status()
 	Events.language_changed.connect(func(_l): _update_status())
+	if Settings.touch_mode:
+		_build_touch_toolbar()
+	# Arrastar PNGs para a janela do jogo (também funciona no navegador).
+	get_window().files_dropped.connect(_on_files_dropped)
 
 
 # ---------------------------------------------------------------- montagem
@@ -362,9 +366,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.button_index == MOUSE_BUTTON_LEFT:
 			burst(get_global_mouse_position())
 		return
+	if event.is_action_pressed("pause"):
+		get_viewport().set_input_as_handled()
+		get_tree().change_scene_to_file("res://scenes/menus/main_menu.tscn")
+		return
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
-	match event.keycode:
+	if do_command(event.keycode):
+		get_viewport().set_input_as_handled()
+
+
+## Executa um comando da sala (as mesmas teclas da ajuda). Retorna se conhecia a tecla.
+func do_command(keycode: Key) -> bool:
+	match keycode:
 		KEY_1:
 			_ambient = (_ambient + 1) % 3
 			_apply_ambient()
@@ -393,12 +407,38 @@ func _unhandled_input(event: InputEvent) -> void:
 			palette_panel.visible = not palette_panel.visible
 		KEY_H:
 			help_panel.visible = not help_panel.visible
-		KEY_ESCAPE:
-			get_tree().change_scene_to_file("res://scenes/menus/main_menu.tscn")
 		_:
-			return
-	get_viewport().set_input_as_handled()
+			return false
 	_update_status()
+	return true
+
+
+func _on_files_dropped(files: PackedStringArray) -> void:
+	if AssetFolder.import_files(files, asset_dir) > 0:
+		reload_user_assets()
+
+
+## Barra de botões para celular (substitui as teclas de número).
+func _build_touch_toolbar() -> void:
+	var bar := HFlowContainer.new()
+	bar.position = Vector2(6, 6)
+	bar.size = Vector2(440, 40)
+	bar.add_theme_constant_override("h_separation", 3)
+	bar.add_theme_constant_override("v_separation", 3)
+	var commands := [
+		[KEY_1, "VIS_TOUCH_AMBIENT"], [KEY_2, "VIS_TOUCH_LIGHT"], [KEY_3, "VIS_TOUCH_SHADOW"],
+		[KEY_5, "VIS_TOUCH_SPIN"], [KEY_6, "VIS_TOUCH_TILT"], [KEY_T, "VIS_TOUCH_PORTRAIT"],
+		[KEY_P, "VIS_TOUCH_PALETTE"], [KEY_H, "VIS_TOUCH_HELP"],
+	]
+	for c in commands:
+		var b := Button.new()
+		b.text = c[1]
+		b.add_theme_font_size_override("font_size", 9)
+		b.pressed.connect(do_command.bind(c[0]))
+		bar.add_child(b)
+	$UI.add_child(bar)
+	help_panel.visible = false
+	palette_panel.visible = false
 
 
 ## Explosão de faíscas de Glória onde o mouse clicar.

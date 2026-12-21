@@ -38,7 +38,7 @@ Mouse moves the light · click: sparks
 4 flicker · 5 spin stacked objects
 6 camera tilt of stacks
 T dialogue portraits · P palette
-R reload your files · H hide help
+R reload your files (or drag PNGs here) · H hide help
 Esc back to menu","SALA DE TESTES VISUAIS
 WASD mover câmera · rodinha zoom
 O mouse move a luz · clique: faíscas
@@ -47,7 +47,7 @@ O mouse move a luz · clique: faíscas
 4 tremulação · 5 girar objetos em fatias
 6 inclinação dos objetos em fatias
 T retratos do diálogo · P paleta
-R recarregar seus arquivos · H esconder ajuda
+R recarregar seus arquivos (ou arraste PNGs aqui) · H esconder ajuda
 Esc voltar ao menu"
 VIS_PALETTE_TITLE,Liturgical Deco palette,Paleta Déco Litúrgico
 VIS_STATUS,Ambient: %s · Light: %s · Shadows: %s · Stack tilt: %s · Your files: %s in %s,Ambiente: %s · Luz: %s · Sombras: %s · Inclinação: %s · Seus arquivos: %s em %s
@@ -70,3 +70,17 @@ VIS_LABEL_STACK_RELIC,Reliquary (14 slices),Relicário (14 fatias)
 VIS_LABEL_STACK_COLUMN,Column (40 slices),Coluna (40 fatias)
 VIS_LABEL_STACK_LAMP,Lamp (carved from 4 views),Lampião (esculpido de 4 vistas)
 VIS_PORTRAIT_SAMPLE,[placeholder] This is how a portrait looks next to the dialogue box. Press T for the next one.,[provisório] É assim que um retrato fica ao lado da caixa de diálogo. Aperte T para o próximo.
+TOUCH_ATTACK,Attack,Atacar
+TOUCH_DODGE,Dodge,Esquiva
+TOUCH_TALK,Talk,Falar
+TOUCH_PAUSE,II,II
+VIS_TOUCH_AMBIENT,Ambient,Ambiente
+VIS_TOUCH_LIGHT,Light,Luz
+VIS_TOUCH_SHADOW,Shadows,Sombras
+VIS_TOUCH_SPIN,Spin,Girar
+VIS_TOUCH_TILT,Tilt,Inclinar
+VIS_TOUCH_PORTRAIT,Portrait,Retrato
+VIS_TOUCH_PALETTE,Palette,Paleta
+VIS_TOUCH_HELP,Help,Ajuda
+VIS_TOUCH_BACK,Back,Voltar
+HUD_CONTROLS_TOUCH,"Left stick move · buttons on the right attack, dodge and talk · II pause","Analógico à esquerda anda · botões à direita atacam, esquivam e falam · II pausa"

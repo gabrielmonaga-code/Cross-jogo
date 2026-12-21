@@ -7,6 +7,12 @@ português/inglês e save. Toda a arte atual é **provisória**.
 
 ## Como testar (sem programar)
 
+### Opção 0: jogar no navegador, dentro do Claude
+Abra a página **CROSS protótipo jogável** no Claude (o link está no projeto). Funciona no computador
+(teclado e mouse) e no celular (analógico e botões na tela). Na primeira vez baixa cerca de 32 MB.
+Para atualizar a página com uma versão nova: exporte o preset **Web** para `build/web/` e rode
+`python3 tools/web/preparar_artifact.py build/web build/artifact` (o pacote do jogo vai em `jogo.json`).
+
 ### Opção 1: baixar o jogo pronto para Windows
 1. Abra a aba **Actions** do repositório no GitHub.
 2. Clique na execução mais recente de **"Testes e builds"** (bolinha verde).
@@ -32,6 +38,9 @@ português/inglês e save. Toda a arte atual é **provisória**.
 | Escolher resposta no diálogo | **clique** na resposta ou teclas **1, 2...** |
 | Pausa (salvar, carregar, idioma) | **Esc** |
 | Salvar / carregar rápido | **F5** / **F9** |
+
+No celular aparecem controles de toque: arraste o polegar no lado esquerdo para andar, e use os botões
+**Atacar**, **Esquiva** e **Falar** à direita e **II** para pausar. No toque, o personagem mira sozinho no inimigo mais perto.
 
 ## O que testar
 

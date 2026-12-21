@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+<title>CROSS protótipo jogável</title>
+<meta name="claude:search" content="Protótipo jogável no navegador de um RPG de ação isométrico em pixel art com luz dinâmica. O jogador anda por um salão escuro, ataca, esquiva, conversa com um personagem e enfrenta inimigos; há também uma sala de testes visuais. Funciona com teclado e mouse ou com controles de toque no celular. Feito no Godot.">
+<style>
+html,body{margin:0;height:100%;background:#12100e;color:#e8dcc0;overflow:hidden;touch-action:none;font:15px/1.4 system-ui,sans-serif}
+#canvas{display:block;width:100%;height:100%}
+#canvas:focus{outline:none}
+#status{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#12100e;text-align:center;padding:16px}
+#status h1{font:400 56px/1 Georgia,serif;letter-spacing:.08em;color:#cfa24a;margin:0}
+#bar{width:min(320px,70vw);height:8px;border:1px solid #8c6a3f;background:#1c1916}
+#fill{height:100%;width:0;background:#cfa24a}
+#msg{font-size:13px;color:#b9ad92;max-width:420px}
+#err{color:#ff9a8a;font-size:13px;max-width:460px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="status">
+  <h1>CROSS</h1>
+  <div id="bar"><div id="fill"></div></div>
+  <div id="msg">Carregando o jogo (cerca de 32 MB na primeira vez)…<br>No computador: teclado e mouse. No celular: controles de toque na tela.</div>
+  <div id="err"></div>
+</div>
+<script src="index.js"></script>
+<script>
+{
+  const status = document.getElementById('status');
+  const fill = document.getElementById('fill');
+  const err = document.getElementById('err');
+  const fail = (e) => { console.error(e); err.textContent = 'Não foi possível abrir o jogo: ' + (e && e.message ? e.message : e); };
+  const progress = (cur, total) => { if (cur > 0 && total > 0) fill.style.width = Math.min(100, cur / total * 100) + '%'; };
+  const missing = Engine.getMissingFeatures({ threads: false });
+  if (missing.length) {
+    fail('falta suporte do navegador a: ' + missing.join(', '));
+  } else {
+    const engine = new Engine({
+      args: [], canvasResizePolicy: 2, executable: 'index', focusCanvas: true,
+      experimentalVK: false, gdextensionLibs: [], fileSizes: { 'index.wasm': WASM_SIZE },
+      onProgress: progress,
+    });
+    // O pacote do jogo vem em base64 dentro de um JSON e é entregue ao Godot como arquivo.
+    const pack = fetch('jogo.json').then((r) => {
+      if (!r.ok) throw new Error('jogo.json: HTTP ' + r.status);
+      return r.json();
+    }).then((j) => {
+      const bin = atob(j.pck_base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
+    });
+    engine.init('index')
+      .then(() => pack)
+      .then((buf) => engine.preloadFile(buf, 'index.pck'))
+      .then(() => engine.start({ args: ['--main-pack', 'index.pck'] }))
+      .then(() => status.remove())
+      .catch(fail);
+  }
+}
+</script>
+</body>
+</html>
