@@ -213,6 +213,14 @@ def stack_coluna(size=20, slices=40):
     return sheet
 
 
+def touch_circle(size, ring, fill_alpha):
+    """Círculo dos controles de toque (latão sobre fundo escuro translúcido)."""
+    im = Image.new("RGBA", (size, size), TRANSP)
+    d = ImageDraw.Draw(im)
+    d.ellipse([1, 1, size - 2, size - 2], fill=(20, 18, 16, fill_alpha), outline=LATAO, width=ring)
+    return im
+
+
 def light_texture(size=256):
     im = Image.new("RGBA", (size, size), TRANSP)
     px = im.load()
@@ -241,6 +249,9 @@ def main():
     portrait("CELLO", (38, 40, 48, 255)).save(out("assets/retratos/cello.png"))
     portrait("PAULO", (60, 64, 80, 255)).save(out("assets/retratos/paulo.png"))
     light_texture().save(out("assets/luz/luz_suave.png"))
+    touch_circle(48, 2, 140).save(out("assets/ui/toque_botao.png"))
+    touch_circle(96, 2, 90).save(out("assets/ui/toque_base.png"))
+    touch_circle(40, 3, 200).save(out("assets/ui/toque_manete.png"))
     stack_relicario().save(out("assets/stacks/relicario_stack14.png"))
     stack_coluna().save(out("assets/stacks/coluna_stack40.png"))
     # exemplo para a pasta de testes (o jogador pode apagar)

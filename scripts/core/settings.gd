@@ -7,6 +7,8 @@ const LOCALE_NAMES := {"pt_BR": "Português", "en": "English"}
 
 var settings_path := "user://settings.cfg"
 var locale: String = "pt_BR"
+## Verdadeiro quando os controles de toque estão na tela (celular/tablet).
+var touch_mode := false
 
 
 func _ready() -> void:

@@ -6,7 +6,7 @@ config_version=5
 
 config/name="CROSS"
 config/description="RPG de ação isométrico da CROSS (protótipo)"
-config/version="0.1.0"
+config/version="0.3.0"
 run/main_scene="res://scenes/menus/main_menu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"

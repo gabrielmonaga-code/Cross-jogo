@@ -32,6 +32,8 @@ Como nomear:
 
 ## Pasta usada: ao lado do .exe no jogo exportado, ou res://teste_visual no editor.
 static func default_dir() -> String:
+	if OS.has_feature("web"):
+		return "user://teste_visual"
 	if OS.has_feature("editor"):
 		return ProjectSettings.globalize_path("res://teste_visual")
 	return OS.get_executable_path().get_base_dir().path_join("teste_visual")
@@ -44,6 +46,18 @@ static func ensure_dir(dir: String) -> void:
 		var f := FileAccess.open(readme, FileAccess.WRITE)
 		if f:
 			f.store_string(README_TEXT)
+
+
+## Copia arquivos (por exemplo arrastados para a janela) para a pasta.
+## Retorna quantos PNGs foram copiados.
+static func import_files(paths: PackedStringArray, dir: String) -> int:
+	ensure_dir(dir)
+	var n := 0
+	for p in paths:
+		if p.get_extension().to_lower() == "png":
+			if DirAccess.copy_absolute(p, dir.path_join(p.get_file())) == OK:
+				n += 1
+	return n
 
 
 ## Interpreta o nome do arquivo. Retorna {kind, name, frames, fps, slices, top_first}.

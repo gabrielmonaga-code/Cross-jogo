@@ -85,6 +85,9 @@ func _physics_process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not controls_enabled or state == State.DEAD:
 		return
+	# No toque, um toque na tela vira "clique do mouse"; só o botão Atacar ataca.
+	if Settings.touch_mode and event is InputEventMouseButton:
+		return
 	if event.is_action_pressed("attack"):
 		try_attack()
 	elif event.is_action_pressed("dodge"):
@@ -102,9 +105,30 @@ func get_move_input() -> Vector2:
 func _update_aim() -> void:
 	if not is_inside_tree() or get_viewport() == null:
 		return
+	if Settings.touch_mode:
+		_update_touch_aim()
+		return
 	var to_mouse := get_global_mouse_position() - global_position
 	if to_mouse.length() > 4.0:
 		aim_direction = to_mouse.normalized()
+
+
+## No celular não há mouse: mira no inimigo mais perto (se estiver perto)
+## ou para onde o personagem está andando.
+func _update_touch_aim() -> void:
+	var best: Node2D = null
+	var best_d := 90.0
+	for e in get_tree().get_nodes_in_group("enemies"):
+		var d: float = global_position.distance_to(e.global_position)
+		if d < best_d and not (e is Enemy and e.state == Enemy.State.DEAD):
+			best_d = d
+			best = e
+	if best:
+		aim_direction = global_position.direction_to(best.global_position)
+		return
+	var input := get_move_input()
+	if input.length() > 0.2:
+		aim_direction = input.normalized()
 
 
 func _state_move() -> void:

@@ -13,6 +13,12 @@ func _ready() -> void:
 	Events.notification_requested.connect(show_toast)
 	toast.modulate.a = 0.0
 	center_message.visible = false
+	_use_touch_hint.call_deferred()
+
+
+func _use_touch_hint() -> void:
+	if Settings.touch_mode:
+		$Controls.text = "HUD_CONTROLS_TOUCH"
 
 
 func _on_health(current: int, maximum: int) -> void:
