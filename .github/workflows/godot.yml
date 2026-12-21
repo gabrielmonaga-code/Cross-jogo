@@ -1,0 +1,73 @@
+name: Testes e builds
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.8"
+
+jobs:
+  testar-e-exportar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache do Godot
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-stable-v1
+
+      - name: Baixar Godot oficial
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          V="${GODOT_VERSION}-stable"
+          BASE="https://github.com/godotengine/godot/releases/download/${V}"
+          mkdir -p ~/godot && cd ~/godot
+          curl -fsSL -O "${BASE}/SHA512-SUMS.txt"
+          curl -fsSL -O "${BASE}/Godot_v${V}_linux.x86_64.zip"
+          curl -fsSL -O "${BASE}/Godot_v${V}_export_templates.tpz"
+          sha512sum -c --ignore-missing SHA512-SUMS.txt
+          unzip -q "Godot_v${V}_linux.x86_64.zip"
+          mv "Godot_v${V}_linux.x86_64" godot
+          T=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$T"
+          unzip -joq "Godot_v${V}_export_templates.tpz" \
+            'templates/version.txt' 'templates/windows_*_x86_64*' \
+            'templates/web_nothreads_*' 'templates/linux_*.x86_64' -d "$T"
+          rm -f *.zip *.tpz
+
+      - name: Importar o projeto
+        run: ~/godot/godot --headless --import || true
+
+      - name: Rodar os testes
+        run: ~/godot/godot --headless -s res://tests/run_tests.gd
+
+      - name: Exportar Windows e Web
+        run: |
+          mkdir -p build/windows build/web
+          ~/godot/godot --headless --export-release "Windows" build/windows/CROSS.exe
+          ~/godot/godot --headless --export-release "Web" build/web/index.html
+          test -s build/windows/CROSS.exe
+          test -s build/web/index.wasm
+
+      - name: Publicar build Windows
+        uses: actions/upload-artifact@v4
+        with:
+          name: CROSS-windows
+          path: build/windows/CROSS.exe
+          retention-days: 30
+
+      - name: Publicar build Web
+        uses: actions/upload-artifact@v4
+        with:
+          name: CROSS-web
+          path: build/web/
+          retention-days: 30

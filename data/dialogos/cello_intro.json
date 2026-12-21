@@ -1,0 +1,39 @@
+{
+	"id": "cello_intro",
+	"start": "inicio",
+	"nodes": {
+		"inicio": {
+			"speaker": "NAME_CELLO",
+			"portrait": "res://assets/retratos/cello.png",
+			"text": "DLG_CELLO_INTRO_1",
+			"next": "explica"
+		},
+		"explica": {
+			"speaker": "NAME_CELLO",
+			"portrait": "res://assets/retratos/cello.png",
+			"text": "DLG_CELLO_INTRO_2",
+			"next": "pergunta"
+		},
+		"pergunta": {
+			"speaker": "NAME_CELLO",
+			"portrait": "res://assets/retratos/cello.png",
+			"text": "DLG_CELLO_INTRO_3",
+			"choices": [
+				{"text": "DLG_CELLO_CHOICE_READY", "next": "pronto", "set_flags": {"cello_aceitou_treino": true}},
+				{"text": "DLG_CELLO_CHOICE_WHAT", "next": "o_que_sao"}
+			]
+		},
+		"o_que_sao": {
+			"speaker": "NAME_CELLO",
+			"portrait": "res://assets/retratos/cello.png",
+			"text": "DLG_CELLO_WHAT_ANSWER",
+			"next": "pergunta"
+		},
+		"pronto": {
+			"speaker": "NAME_CELLO",
+			"portrait": "res://assets/retratos/cello.png",
+			"text": "DLG_CELLO_READY_ANSWER",
+			"next": null
+		}
+	}
+}
