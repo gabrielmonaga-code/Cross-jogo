@@ -22,6 +22,8 @@ from PIL import Image
 ELEVACAO = math.radians(30.0)   # câmera 3/4 (top-down 3/4, não isometria 2:1)
 FRAME_W, FRAME_H = 80, 80
 ORIGEM = (40, 62)               # pixel onde ficam os pés (ponto do chão)
+ESCALA = 1.0                    # pixels por unidade do modelo (1.0 = 51 px de altura)
+DETALHES = False                # botões, bolsos, cinto, luvas, sobrancelhas...
 CAM_R = np.array([1.0, 0.0, 0.0])
 CAM_D = np.array([0.0, math.cos(ELEVACAO), -math.sin(ELEVACAO)])
 CAM_U = np.array([0.0, math.sin(ELEVACAO), math.cos(ELEVACAO)])
@@ -241,7 +243,48 @@ def montar(pose):
         return d
 
     add("cabelo", cabelo)
+    if DETALHES:
+        _detalhes(add, grupo, corpo, cabeca, Rh, R, pel, p)
     return formas, p
+
+
+def _detalhes(add, grupo, corpo, cabeca, Rh, R, pel, p):
+    """Peças pequenas que só aparecem bem a partir de ~64 px."""
+    grupo[0] = "tronco"
+    # cinto com fivela
+    add("sapato", lambda q, a=corpo((-3.9, 0, 1.9)), b=corpo((3.9, 0, 1.9)):
+        np.maximum(sd_capsula(q, a, b, 0.55), sd_elipsoide(q, corpo((0, 0, 1.9)), (4.1, 3.75, 1.0))))
+    # botões do colete
+    for z in (3.4, 5.2):
+        add("fivela", lambda q, c=corpo((0, 3.95, z)): sd_elipsoide(q, c, (0.42, 0.35, 0.42)))
+    # bordas do colete (decote em V)
+    for lado in (-1, 1):
+        add("colete", lambda q, a=corpo((lado * 1.9, 3.6, 13.2)), b=corpo((lado * 0.5, 4.0, 7.0)):
+            sd_capsula(q, a, b, 0.45))
+    # pontas da gola da camisa
+    for lado in (-1, 1):
+        add("camisa", lambda q, a=corpo((lado * 0.6, 3.6, 14.9)), b=corpo((lado * 1.6, 3.3, 13.6)):
+            sd_capsula(q, a, b, 0.45))
+    # nó da gravata
+    add("gravata", lambda q, c=corpo((0, 4.25, 13.7)): sd_elipsoide(q, c, (0.95, 0.6, 0.75)))
+    # bolsos e botões do sobretudo
+    for lado in (-1, 1):
+        add("lapela", lambda q, a=corpo((lado * 3.9, 4.4, -2.0)), b=corpo((lado * 6.3, 2.4, -2.4)):
+            sd_capsula(q, a, b, 0.45))
+    for z in (-6.0, -11.0):
+        add("sapato", lambda q, c=corpo((-3.4, 4.75 + z * 0.05, z)): sd_elipsoide(q, c, (0.45, 0.4, 0.45)))
+    # cinto do sobretudo pendurado nas costas
+    add("sobretudo", lambda q, a=corpo((-5.2, -2.6, 1.5)), b=corpo((5.2, -2.6, 1.5)): sd_capsula(q, a, b, 0.55))
+    grupo[0] = "cabeca"
+    # orelhas, sobrancelhas e nariz
+    for lado in (-1, 1):
+        add("pele", lambda q, c=cabeca + Rh @ np.array([lado * 3.05, -0.2, 0.0]): sd_elipsoide(q, c, (0.6, 0.9, 1.1)))
+        add("cabelo", lambda q, a=cabeca + Rh @ np.array([lado * 0.6, 3.05, 1.15]),
+            b=cabeca + Rh @ np.array([lado * 2.0, 2.6, 1.35]): sd_capsula(q, a, b, 0.33))
+    add("pele", lambda q, c=cabeca + Rh @ np.array([0, 3.25, -0.5]): sd_elipsoide(q, c, (0.5, 0.6, 0.9)))
+    # barba por fazer: sombra no queixo
+    add("cabelo", lambda q, c=cabeca + Rh @ np.array([0, 1.9, -2.9]):
+        np.maximum(sd_elipsoide(q, c, (2.3, 1.6, 1.1)), -sd_elipsoide(q, cabeca, (3.2, 3.35, 4.05))))
 
 
 # --------------------------------------------------------------------------
@@ -258,16 +301,19 @@ def renderizar(pose, direcao):
     mats = np.array([m for m, _, _ in formas])
     nomes_grupos = sorted({gr for _, gr, _ in formas})
     grupos = np.array([nomes_grupos.index(gr) for _, gr, _ in formas])
-    fx, fy = DIR_VETOR[direcao]
-    yaw = math.atan2(-fx, fy)
+    if isinstance(direcao, str):
+        fx, fy = DIR_VETOR[direcao]
+        yaw = math.atan2(-fx, fy)
+    else:  # ângulo em graus a partir do sul, positivo para leste
+        yaw = math.pi + math.radians(direcao)
     Rw = rot_z(-yaw)  # mundo -> corpo
     queda = p["queda"]
     pivo = np.array([0.0, 0.0, 1.5])
     Rq = rot_x(queda)  # cair para trás (queda > 0)
 
     jj, ii = np.mgrid[0:FRAME_H, 0:FRAME_W]
-    sx = (ii.ravel() - ORIGEM[0] + 0.5)
-    sy = (ORIGEM[1] - jj.ravel() - 0.5)
+    sx = (ii.ravel() - ORIGEM[0] + 0.5) / ESCALA
+    sy = (ORIGEM[1] - jj.ravel() - 0.5) / ESCALA
     o = np.outer(sx, CAM_R) + np.outer(sy, CAM_U) - 120.0 * CAM_D
     d = np.tile(CAM_D, (o.shape[0], 1))
 
