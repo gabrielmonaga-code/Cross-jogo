@@ -5,14 +5,16 @@ extends CharacterBody2D
 
 enum State { MOVE, ATTACK, DODGE, HURT, DEAD }
 
+## Folhas do protagonista: 8 linhas (uma por direção), quadros de 80x80,
+## pés no pixel (40, 62). Geradas por tools/protagonista/gerar_protagonista.py.
 const ANIMATIONS := {
-	"idle": {"path": "res://assets/sprites/paulo/idle.png", "frames": 7, "fps": 8.0, "loop": true},
-	"walk": {"path": "res://assets/sprites/paulo/walk.png", "frames": 10, "fps": 14.0, "loop": true},
-	"run": {"path": "res://assets/sprites/paulo/run.png", "frames": 10, "fps": 18.0, "loop": true},
-	"attack_1": {"path": "res://assets/sprites/paulo/attack_1.png", "frames": 6, "fps": 20.0, "loop": false},
-	"attack_2": {"path": "res://assets/sprites/paulo/attack_2.png", "frames": 4, "fps": 16.0, "loop": false},
-	"hurt": {"path": "res://assets/sprites/paulo/hurt.png", "frames": 4, "fps": 14.0, "loop": false},
-	"dead": {"path": "res://assets/sprites/paulo/dead.png", "frames": 5, "fps": 8.0, "loop": false},
+	"idle": {"path": "res://assets/sprites/protagonista/idle.png", "frames": 6, "fps": 7.0, "loop": true},
+	"walk": {"path": "res://assets/sprites/protagonista/walk.png", "frames": 8, "fps": 11.0, "loop": true},
+	"attack_1": {"path": "res://assets/sprites/protagonista/attack_1.png", "frames": 6, "fps": 20.0, "loop": false},
+	"attack_2": {"path": "res://assets/sprites/protagonista/attack_2.png", "frames": 6, "fps": 20.0, "loop": false},
+	"dodge": {"path": "res://assets/sprites/protagonista/dodge.png", "frames": 4, "fps": 22.0, "loop": false},
+	"hurt": {"path": "res://assets/sprites/protagonista/hurt.png", "frames": 3, "fps": 14.0, "loop": false},
+	"dead": {"path": "res://assets/sprites/protagonista/dead.png", "frames": 6, "fps": 9.0, "loop": false},
 }
 
 @export var move_speed := 120.0
@@ -33,6 +35,9 @@ var state: State = State.MOVE
 var controls_enabled := true
 var facing := Vector2.RIGHT
 var aim_direction := Vector2.RIGHT
+## Direção da folha de sprite em uso (s, se, e, ne, n, nw, w, sw).
+var facing_dir := "s"
+var current_anim := ""
 var _state_time := 0.0
 var _dodge_cd := 0.0
 var _combo_step := 0
@@ -43,8 +48,8 @@ var _knockback := Vector2.ZERO
 
 func _ready() -> void:
 	add_to_group("player")
-	sprite.sprite_frames = SpriteSheet.build(ANIMATIONS)
-	sprite.play("idle")
+	sprite.sprite_frames = SpriteSheet.build_directional(ANIMATIONS)
+	play_anim("idle")
 	hitbox.owner_body = self
 	health.health_changed.connect(_on_health_changed)
 	health.damaged.connect(_on_damaged)
@@ -107,11 +112,29 @@ func _state_move() -> void:
 	velocity = input * move_speed
 	if input != Vector2.ZERO:
 		facing = input.normalized()
-		sprite.play("walk")
+		facing_dir = SpriteSheet.direction_for(aim_direction)
+		play_anim("walk")
 	else:
-		sprite.play("idle")
-	# O personagem olha para o mouse (mira), como em Hyperlight Drifter.
-	sprite.flip_h = aim_direction.x < 0.0
+		# O personagem olha para o mouse (mira), como em Hyper Light Drifter.
+		facing_dir = SpriteSheet.direction_for(aim_direction)
+		play_anim("idle")
+
+
+## Toca a animação na direção atual. Ao trocar só de direção (ex.: andando
+## enquanto gira a mira), continua do mesmo quadro para não "engasgar".
+func play_anim(anim: String, restart := false) -> void:
+	var name := "%s_%s" % [anim, facing_dir]
+	if sprite.animation == name and not restart:
+		if not sprite.is_playing() and sprite.sprite_frames.get_animation_loop(name):
+			sprite.play(name)
+		return
+	var keep_frame := anim == current_anim and not restart
+	var frame := sprite.frame
+	var progress := sprite.frame_progress
+	sprite.play(name)
+	if keep_frame:
+		sprite.set_frame_and_progress(frame, progress)
+	current_anim = anim
 
 
 func try_attack() -> bool:
@@ -122,10 +145,9 @@ func try_attack() -> bool:
 	_combo_step = 1 if (_combo_timer > 0.0 and _combo_step == 0) else 0
 	_enter(State.ATTACK)
 	attack_pivot.rotation = aim_direction.angle()
-	sprite.flip_h = aim_direction.x < 0.0
+	facing_dir = SpriteSheet.direction_for(aim_direction)
 	var anim := "attack_1" if _combo_step == 0 else "attack_2"
-	sprite.stop()
-	sprite.play(anim)
+	play_anim(anim, true)
 	velocity = aim_direction * attack_lunge
 	return true
 
@@ -152,7 +174,8 @@ func try_dodge() -> bool:
 	_dodge_dir = input.normalized() if input != Vector2.ZERO else aim_direction
 	_enter(State.DODGE)
 	health.invulnerable = true
-	sprite.play("run")
+	facing_dir = SpriteSheet.direction_for(_dodge_dir)
+	play_anim("dodge", true)
 	sprite.modulate = Color(1, 1, 1, 0.55)
 	return true
 
@@ -201,7 +224,7 @@ func _on_damaged(info: DamageInfo) -> void:
 	hitbox.deactivate()
 	_knockback = info.knockback
 	_enter(State.HURT)
-	sprite.play("hurt")
+	play_anim("hurt", true)
 	_flash(Color(1.0, 0.4, 0.4))
 
 
@@ -209,7 +232,7 @@ func _on_died() -> void:
 	hitbox.deactivate()
 	_enter(State.DEAD)
 	sprite.modulate = Color.WHITE
-	sprite.play("dead")
+	play_anim("dead", true)
 	controls_enabled = false
 	Events.player_died.emit()
 

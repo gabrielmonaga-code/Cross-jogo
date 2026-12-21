@@ -184,6 +184,7 @@ func build_level(tileset: TileSet) -> Level:
 					light.color = Color(0.33, 0.47, 1.0)
 					light.energy = 0.8
 					light.range_item_cull_mask = 3
+					light.height = 40.0  # luz "acima" do chão, para os mapas de normal
 					light.position = pos
 					lights.add_child(light)
 					own(light, root)

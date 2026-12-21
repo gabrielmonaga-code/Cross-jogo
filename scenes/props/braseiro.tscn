@@ -24,6 +24,7 @@ position = Vector2(0, -34)
 color = Color(1, 0.7, 0.38, 1)
 energy = 0.9
 range_item_cull_mask = 3
+height = 30.0
 texture = ExtResource("2")
 texture_scale = 1.3
 script = ExtResource("3")
