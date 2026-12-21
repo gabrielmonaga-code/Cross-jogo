@@ -1,0 +1,30 @@
+keys,en,pt_BR
+MENU_SUBTITLE,Action RPG prototype,Protótipo de RPG de ação
+MENU_NEW_GAME,New game,Novo jogo
+MENU_CONTINUE,Continue,Continuar
+MENU_LANGUAGE,Language: English,Idioma: Português
+MENU_QUIT,Quit,Sair
+MENU_VERSION,Prototype v%s · placeholder art,Protótipo v%s · arte provisória
+PAUSE_TITLE,Paused,Pausado
+PAUSE_RESUME,Resume,Continuar
+PAUSE_SAVE,Save game,Salvar jogo
+PAUSE_LOAD,Load game,Carregar jogo
+PAUSE_MAIN_MENU,Main menu,Menu principal
+HUD_CONTROLS,WASD move · Click attack · Space dodge · E talk · Esc pause,WASD andar · Clique atacar · Espaço esquivar · E falar · Esc pausa
+HUD_INTERACT,[E] Talk,[E] Falar
+HUD_GAME_SAVED,Game saved,Jogo salvo
+HUD_GAME_LOADED,Game loaded,Jogo carregado
+HUD_NO_SAVE,No save found,Nenhum save encontrado
+HUD_ENEMY_DOWN,Corrupted defeated,Corrompido derrotado
+HUD_YOU_FELL,You fell. Grace gives another chance...,Você caiu. A graça dá outra chance...
+DLG_CONTINUE_HINT,Click or E to continue,Clique ou E para continuar
+NAME_CELLO,Cello,Cello
+NAME_PAULO,Paulo,Paulo
+DLG_CELLO_INTRO_1,Welcome to the training hall of Hebron. Here the lantern burns with Glory.,Bem-vindo ao salão de treino de Hebrom. Aqui a lanterna queima com Glória.
+DLG_CELLO_INTRO_2,Those things wandering in the dark were people once. Their minds were bent. Do not hate them; stop them.,Aquelas coisas vagando no escuro já foram gente. A mente delas foi entortada. Não as odeie; detenha-as.
+DLG_CELLO_INTRO_3,Are you ready?,Está pronto?
+DLG_CELLO_CHOICE_READY,I am ready.,Estou pronto.
+DLG_CELLO_CHOICE_WHAT,"What are they, exactly?","O que eles são, exatamente?"
+DLG_CELLO_WHAT_ANSWER,[placeholder] The writer will answer this one. Ask me again when the story is done.,[provisório] Quem escreve vai responder essa. Pergunte de novo quando a história estiver pronta.
+DLG_CELLO_READY_ANSWER,Then go. Keep the light close. Post tenebras lux.,Então vá. Mantenha a luz por perto. Post tenebras lux.
+DLG_CELLO_AFTER_1,"Still standing? Good. Coram Deo, always.","Ainda de pé? Ótimo. Coram Deo, sempre."

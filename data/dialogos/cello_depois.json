@@ -1,0 +1,12 @@
+{
+	"id": "cello_depois",
+	"start": "inicio",
+	"nodes": {
+		"inicio": {
+			"speaker": "NAME_CELLO",
+			"portrait": "res://assets/retratos/cello.png",
+			"text": "DLG_CELLO_AFTER_1",
+			"next": null
+		}
+	}
+}
