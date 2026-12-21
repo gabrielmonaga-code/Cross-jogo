@@ -39,6 +39,7 @@ z_index = 40
 color = Color(1, 0.82, 0.52, 1)
 energy = 1.1
 range_item_cull_mask = 3
+height = 40.0
 shadow_enabled = true
 shadow_filter = 1
 shadow_filter_smooth = 2.0
@@ -50,6 +51,7 @@ position = Vector2(-160, 400)
 color = Color(0.33, 0.47, 1, 1)
 energy = 0.8
 range_item_cull_mask = 3
+height = 40.0
 texture = ExtResource("3")
 texture_scale = 1.2
 

@@ -31,7 +31,9 @@ const DUSK := Color(0.55, 0.45, 0.5)
 const DAY := Color(1, 1, 1)
 
 const ROOM := 20  # tamanho da sala em tiles
-const PAULO_ANIMS := ["idle", "walk", "run", "attack_1", "attack_2", "hurt", "dead"]
+const HERO_ANIMS := ["idle", "walk", "attack_1", "attack_2", "dodge", "hurt", "dead"]
+## A cada quanto tempo (s) o protagonista da vitrine vira para a próxima direção.
+const HERO_TURN_TIME := 1.4
 
 @onready var floor_layer: TileMapLayer = $Piso
 @onready var walls: TileMapLayer = $Entities/Paredes
@@ -61,6 +63,8 @@ var _portrait_idx := 0
 var _stacks: Array[StackedSprite] = []
 var _flash_target: Node2D
 var _t := 0.0
+var _hero_sprites: Array[AnimatedSprite2D] = []
+var _hero_dir := 0
 
 
 func _ready() -> void:
@@ -126,15 +130,17 @@ func _add(node: Node2D, pos: Vector2, label_key: String, parent: Node = showcase
 
 
 func _build_showcase() -> void:
-	# Fileira 1: todas as animações do Paulo.
-	var frames := SpriteSheet.build(load("res://scenes/actors/player.gd").ANIMATIONS)
-	for i in PAULO_ANIMS.size():
+	# Fileira 1: todas as animações do protagonista, girando pelas 8 direções.
+	var frames := SpriteSheet.build_directional(load("res://scenes/actors/player.gd").ANIMATIONS)
+	for i in HERO_ANIMS.size():
 		var spr := AnimatedSprite2D.new()
 		spr.sprite_frames = frames
-		spr.offset = Vector2(4, -64)
-		spr.play(PAULO_ANIMS[i])
+		spr.offset = Vector2(0, -22)  # pés no pixel (40, 62) do quadro 80x80
+		spr.set_meta("anim", HERO_ANIMS[i])
+		spr.play(HERO_ANIMS[i] + "_s")
 		spr.animation_finished.connect(func(): spr.play())
-		_add(spr, slot(0, i, PAULO_ANIMS.size(), 70.0), PAULO_ANIMS[i])
+		_hero_sprites.append(spr)
+		_add(spr, slot(0, i, HERO_ANIMS.size(), 70.0), HERO_ANIMS[i])
 
 	# Fileira 2: personagens e objetos desenhados.
 	var corrompido := Sprite2D.new()
@@ -330,10 +336,19 @@ func _process(delta: float) -> void:
 		mouse_light.energy = 1.1
 	var move := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	camera.position += move * 260.0 * delta / camera.zoom.x
+	if fmod(_t, HERO_TURN_TIME) < delta:
+		turn_hero()
 	# Pisca de golpe a cada 1,2 s.
 	if _flash_target and fmod(_t, 1.2) < delta:
 		_flash_target.modulate = Color(3, 3, 3)
 		create_tween().tween_property(_flash_target, "modulate", Color.WHITE, 0.15)
+
+
+## Vira os protagonistas da vitrine para a próxima direção.
+func turn_hero() -> void:
+	_hero_dir = (_hero_dir + 1) % SpriteSheet.DIRECTIONS.size()
+	for spr in _hero_sprites:
+		spr.play("%s_%s" % [spr.get_meta("anim"), SpriteSheet.DIRECTIONS[_hero_dir]])
 
 
 func _unhandled_input(event: InputEvent) -> void:

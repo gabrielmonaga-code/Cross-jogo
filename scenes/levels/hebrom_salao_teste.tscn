@@ -154,6 +154,7 @@ position = Vector2(288, 176)
 color = Color(0.33, 0.47, 1, 1)
 energy = 0.8
 range_item_cull_mask = 3
+height = 40.0
 texture = ExtResource("9_dbdkw")
 texture_scale = 0.9
 
@@ -162,6 +163,7 @@ position = Vector2(160, 272)
 color = Color(0.33, 0.47, 1, 1)
 energy = 0.8
 range_item_cull_mask = 3
+height = 40.0
 texture = ExtResource("9_dbdkw")
 texture_scale = 0.9
 
@@ -170,5 +172,6 @@ position = Vector2(64, 384)
 color = Color(0.33, 0.47, 1, 1)
 energy = 0.8
 range_item_cull_mask = 3
+height = 40.0
 texture = ExtResource("9_dbdkw")
 texture_scale = 0.9

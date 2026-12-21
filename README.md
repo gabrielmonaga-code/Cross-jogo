@@ -47,7 +47,7 @@ português/inglês e save. Toda a arte atual é **provisória**.
 ## Sala de testes visuais
 
 No menu inicial, clique em **Sala de testes visuais**. Ela mostra lado a lado tudo o que forma o visual do jogo:
-as animações do Paulo, o Corrompido, o Cello, o pilar, o braseiro, o pisca de golpe, as faíscas de Glória,
+as animações do protagonista (girando pelas 8 direções), o Corrompido, o Cello, o pilar, o braseiro, o pisca de golpe, as faíscas de Glória,
 a fumaça da corrupção, os objetos em fatias (sprite stacking) e a paleta Déco Litúrgico.
 
 | Tecla | O que faz |
@@ -122,7 +122,10 @@ tools/                   geradores da arte provisória e do mapa de teste
 
 - **Mudar ou traduzir um texto:** edite `localization/textos.csv` (dá para abrir no Excel ou Google Planilhas; salve como CSV). Coluna `en` = inglês, `pt_BR` = português.
 - **Escrever um diálogo novo:** copie `data/dialogos/cello_intro.json`, troque o `id`, as falas e as escolhas. As escolhas podem ligar "flags" (`set_flags`) e só aparecer se uma flag estiver ligada (`requires_flag`). Os testes avisam se algum texto ficou sem tradução ou alguma fala aponta para outra que não existe.
-- **Trocar a arte do personagem:** substitua os PNGs em `assets/sprites/paulo/` (tira horizontal, quadros de 128x128). Se o número de quadros mudar, ajuste a tabela `ANIMATIONS` em `scenes/actors/player.gd`.
+- **Arte do protagonista:** as folhas ficam em `assets/sprites/protagonista/`. Cada PNG tem 8 linhas, uma por direção (de cima para baixo: s, se, e, ne, n, nw, w, sw), e quadros de 80x80 com os pés no pixel (40, 62). O arquivo `_n.png` ao lado de cada folha é o mapa de normal, que faz a luz 2D iluminar o boneco. O jogo escolhe a direção pela mira do mouse.
+  - Para refazer as folhas (mudar cor, proporção ou movimento), edite `tools/protagonista/gerar_protagonista.py` e rode `python3 tools/protagonista/gerar_protagonista.py` (precisa de Python com numpy e pillow). Leva cerca de 40 segundos.
+  - Para usar arte desenhada à mão no lugar, mantenha o mesmo formato. Se o número de quadros mudar, ajuste a tabela `ANIMATIONS` em `scenes/actors/player.gd`.
+  - A arte antiga do Paulo continua em `assets/sprites/paulo/`, mas o jogo não usa mais.
 - **Trocar retratos:** substitua `assets/retratos/*.png` (160x200 hoje, pode ser maior).
 - **Mexer no mapa:** abra `scenes/levels/hebrom_salao_teste.tscn` no Godot e pinte os tiles, ou edite o desenho em texto de `tools/gerar_nivel_teste.gd` e rode o gerador.
 
