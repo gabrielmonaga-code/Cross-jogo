@@ -28,3 +28,44 @@ DLG_CELLO_CHOICE_WHAT,"What are they, exactly?","O que eles são, exatamente?"
 DLG_CELLO_WHAT_ANSWER,[placeholder] The writer will answer this one. Ask me again when the story is done.,[provisório] Quem escreve vai responder essa. Pergunte de novo quando a história estiver pronta.
 DLG_CELLO_READY_ANSWER,Then go. Keep the light close. Post tenebras lux.,Então vá. Mantenha a luz por perto. Post tenebras lux.
 DLG_CELLO_AFTER_1,"Still standing? Good. Coram Deo, always.","Ainda de pé? Ótimo. Coram Deo, sempre."
+MENU_VISUAL_ROOM,Visual test room,Sala de testes visuais
+VIS_HELP,"VISUAL TEST ROOM
+WASD move camera · wheel zoom
+Mouse moves the light · click: sparks
+1 ambient (night/dusk/day)
+2 light color · 3 shadows on/off
+4 flicker · 5 spin stacked objects
+6 camera tilt of stacks
+T dialogue portraits · P palette
+R reload your files · H hide help
+Esc back to menu","SALA DE TESTES VISUAIS
+WASD mover câmera · rodinha zoom
+O mouse move a luz · clique: faíscas
+1 ambiente (noite/entardecer/dia)
+2 cor da luz · 3 sombras liga/desliga
+4 tremulação · 5 girar objetos em fatias
+6 inclinação dos objetos em fatias
+T retratos do diálogo · P paleta
+R recarregar seus arquivos · H esconder ajuda
+Esc voltar ao menu"
+VIS_PALETTE_TITLE,Liturgical Deco palette,Paleta Déco Litúrgico
+VIS_STATUS,Ambient: %s · Light: %s · Shadows: %s · Stack tilt: %s · Your files: %s in %s,Ambiente: %s · Luz: %s · Sombras: %s · Inclinação: %s · Seus arquivos: %s em %s
+VIS_AMBIENT_NIGHT,night,noite
+VIS_AMBIENT_DUSK,dusk,entardecer
+VIS_AMBIENT_DAY,day,dia
+VIS_LIGHT_GLORY,Glory gold,dourado da Glória
+VIS_LIGHT_COBALT,stained-glass cobalt,cobalto de vitral
+VIS_LIGHT_CORRUPTION,corruption red,vermelho da corrupção
+VIS_LIGHT_WHITE,neutral white,branco neutro
+VIS_ON,on,ligadas
+VIS_OFF,off,desligadas
+VIS_LABEL_ENEMY,Corrupted,Corrompido
+VIS_LABEL_PILLAR,Deco pillar,Pilar déco
+VIS_LABEL_BRAZIER,Brazier,Braseiro
+VIS_LABEL_HIT_FLASH,Hit flash,Pisca de golpe
+VIS_LABEL_GLORY_SPARKS,Glory sparks,Faíscas de Glória
+VIS_LABEL_CORRUPTION,Corruption smoke,Fumaça da corrupção
+VIS_LABEL_STACK_RELIC,Reliquary (14 slices),Relicário (14 fatias)
+VIS_LABEL_STACK_COLUMN,Column (40 slices),Coluna (40 fatias)
+VIS_LABEL_STACK_LAMP,Lamp (carved from 4 views),Lampião (esculpido de 4 vistas)
+VIS_PORTRAIT_SAMPLE,[placeholder] This is how a portrait looks next to the dialogue box. Press T for the next one.,[provisório] É assim que um retrato fica ao lado da caixa de diálogo. Aperte T para o próximo.

@@ -8,6 +8,7 @@ func _ready() -> void:
 	get_tree().paused = false
 	%NewGameButton.pressed.connect(_new_game)
 	continue_button.pressed.connect(_continue)
+	%VisualRoomButton.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/sala_testes/sala_testes_visuais.tscn"))
 	%LanguageButton.pressed.connect(Settings.cycle_locale)
 	%QuitButton.pressed.connect(get_tree().quit)
 	%QuitButton.visible = not OS.has_feature("web")

@@ -44,6 +44,52 @@ português/inglês e save. Toda a arte atual é **provisória**.
 - [ ] Cada inimigo morre com 3 golpes. Ao morrer, o jogador renasce no último save.
 - [ ] **Esc → Salvar**, fechar o jogo, abrir de novo e usar **Continuar**: volta no mesmo lugar, com a mesma vida, e os inimigos derrotados continuam derrotados.
 
+## Sala de testes visuais
+
+No menu inicial, clique em **Sala de testes visuais**. Ela mostra lado a lado tudo o que forma o visual do jogo:
+as animações do Paulo, o Corrompido, o Cello, o pilar, o braseiro, o pisca de golpe, as faíscas de Glória,
+a fumaça da corrupção, os objetos em fatias (sprite stacking) e a paleta Déco Litúrgico.
+
+| Tecla | O que faz |
+|---|---|
+| Mouse | move a luz (clique solta faíscas) |
+| WASD / rodinha | move a câmera / zoom |
+| 1 | ambiente: noite, entardecer, dia |
+| 2 | cor da luz: dourado da Glória, cobalto, vermelho da corrupção, branco |
+| 3 | liga e desliga as sombras |
+| 4 | liga e desliga a tremulação da luz |
+| 5 | gira ou para os objetos em fatias |
+| 6 | inclinação da câmera nos objetos em fatias (0.5, 0.75, 1.0) |
+| T | mostra os retratos na caixa de diálogo, um por vez |
+| P / H | mostra ou esconde a paleta / a ajuda |
+| R | recarrega a sua pasta de arte |
+| Esc | volta ao menu |
+
+### Testar a sua arte sem programar
+
+Ao lado do `CROSS.exe` existe a pasta **`teste_visual`** (o jogo cria sozinho se não existir).
+Coloque PNGs nela, com a sala aberta aperte **R**, e eles aparecem na fileira de baixo:
+
+| Nome do arquivo | Vira |
+|---|---|
+| `qualquer.png` | imagem parada |
+| `andar_anim8.png` | animação com 8 quadros lado a lado (`_fps12` muda a velocidade) |
+| `bau_stack16.png` | objeto em fatias com 16 fatias, do chão para cima (`_topo` se a primeira fatia for a de cima) |
+| `retrato_ophelia.png` | retrato na caixa de diálogo (tecla T) |
+| `tile_marmore.png` | tile de chão 64x32, espalhado num pedaço do piso |
+
+### SpriteStack e objetos em fatias
+
+O SpriteStack não tem conector nem jeito de ser controlado de fora, e a última versão é de 2021, mas ele **exporta as fatias
+como PNG** (uma ao lado da outra), que é exatamente o que a sala lê: exporte, renomeie para `nome_stackN.png`
+(N = número de fatias) e jogue na pasta. O MagicaVoxel também exporta fatias assim.
+
+Também dá para criar objetos sem o SpriteStack, com a skill aberta **sprite-stacking**
+([github.com/danielwh2/sprite-stacking](https://github.com/danielwh2/sprite-stacking), MIT):
+você desenha ou gera por IA **4 vistas** do objeto (cima, lado, frente, trás) e o script dela "esculpe" as fatias.
+O lampião da sala foi feito assim (`tools/desenhar_vistas_lampiao.py` → `assets/stacks/lampiao_stack32.png`).
+No jogo, as fatias são desenhadas pelo `StackedSprite` do próprio Godot, então **recebem a luz dinâmica**, giram de verdade e fazem sombra.
+
 ## Como o projeto está organizado
 
 ```
@@ -55,15 +101,18 @@ scenes/
   actors/                jogador, inimigo, NPC
   props/                 pilar, braseiro
   ui/                    HUD, caixa de diálogo, menu de pausa
+  sala_testes/           sala de testes visuais
 scripts/
   core/                  Events (avisos entre sistemas), Settings (idioma),
                          GameState (estado da partida e escolhas), SaveSystem
   combat/                HealthComponent (vida), Hitbox (quem bate), Hurtbox (quem apanha)
   dialogue/              leitura, validação e execução de diálogos
   util/                  isometria, folhas de sprite, luz tremulante, interação
+  visual/                StackedSprite (objetos em fatias) e leitura da pasta teste_visual
 data/dialogos/*.json     falas e escolhas (cada texto é uma CHAVE de tradução)
 localization/textos.csv  todos os textos do jogo em inglês e português
 assets/                  imagens (provisórias), fonte Italiana
+teste_visual/            sua pasta de arte para a sala de testes (o Godot não importa)
 arte_original/           arquivos que já estavam no repositório (o Godot ignora esta pasta)
 tests/                   testes automáticos
 tools/                   geradores da arte provisória e do mapa de teste

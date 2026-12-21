@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/sala_testes/sala_testes_visuais.gd" id="1"]
+[ext_resource type="TileSet" path="res://scenes/levels/tileset_hebrom.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/luz/luz_suave.png" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="4"]
+
+[node name="SalaTestesVisuais" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Escuridao" type="CanvasModulate" parent="."]
+color = Color(0.16, 0.16, 0.24, 1)
+
+[node name="Piso" type="TileMapLayer" parent="."]
+z_index = -10
+tile_set = ExtResource("2")
+
+[node name="TilesDoUsuario" type="TileMapLayer" parent="."]
+z_index = -9
+
+[node name="Entities" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Paredes" type="TileMapLayer" parent="Entities"]
+light_mask = 2
+y_sort_enabled = true
+tile_set = ExtResource("2")
+
+[node name="Vitrine" type="Node2D" parent="Entities"]
+y_sort_enabled = true
+
+[node name="SeusArquivos" type="Node2D" parent="Entities"]
+y_sort_enabled = true
+
+[node name="Efeitos" type="Node2D" parent="."]
+z_index = 40
+
+[node name="LuzDoMouse" type="PointLight2D" parent="."]
+color = Color(1, 0.82, 0.52, 1)
+energy = 1.1
+range_item_cull_mask = 3
+shadow_enabled = true
+shadow_filter = 1
+shadow_filter_smooth = 2.0
+texture = ExtResource("3")
+texture_scale = 2.0
+
+[node name="LuzVitral" type="PointLight2D" parent="."]
+position = Vector2(-160, 400)
+color = Color(0.33, 0.47, 1, 1)
+energy = 0.8
+range_item_cull_mask = 3
+texture = ExtResource("3")
+texture_scale = 1.2
+
+[node name="Rotulos" type="CanvasLayer" parent="."]
+layer = 5
+follow_viewport_enabled = true
+
+[node name="Camera" type="Camera2D" parent="."]
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 15
+
+[node name="Ajuda" type="PanelContainer" parent="UI"]
+unique_name_in_owner = true
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 200.0
+offset_bottom = 180.0
+
+[node name="Texto" type="Label" parent="UI/Ajuda"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "VIS_HELP"
+
+[node name="Paleta" type="PanelContainer" parent="UI"]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -150.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = 170.0
+grow_horizontal = 0
+
+[node name="VBox" type="VBoxContainer" parent="UI/Paleta"]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="UI/Paleta/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.81, 0.64, 0.29, 1)
+theme_override_font_sizes/font_size = 10
+text = "VIS_PALETTE_TITLE"
+
+[node name="PaletaGrade" type="GridContainer" parent="UI/Paleta/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 2
+
+[node name="Status" type="Label" parent="UI"]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = -26.0
+offset_right = -6.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 8
+text = "..."
+autowrap_mode = 3
+
+[node name="DialogueBox" parent="." instance=ExtResource("4")]

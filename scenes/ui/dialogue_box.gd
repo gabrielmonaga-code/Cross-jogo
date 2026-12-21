@@ -30,10 +30,12 @@ func is_open() -> bool:
 
 
 func open(id: String) -> void:
-	if is_open():
-		return
-	var data := DialogueData.load_dialogue(id)
-	if data.is_empty():
+	open_data(DialogueData.load_dialogue(id), id)
+
+
+## Abre um diálogo já carregado (usado pela sala de testes visuais).
+func open_data(data: Dictionary, id: String) -> void:
+	if is_open() or data.is_empty():
 		return
 	dialogue_id = id
 	root.visible = true
@@ -47,6 +49,8 @@ func _show_node(node: Dictionary, animate := true) -> void:
 	speaker_label.text = tr(node.get("speaker", ""))
 	var portrait_path: String = node.get("portrait", "")
 	portrait.texture = load(portrait_path) if portrait_path != "" else null
+	if node.get("portrait_texture") is Texture2D:
+		portrait.texture = node["portrait_texture"]
 	portrait.visible = portrait.texture != null
 	text_label.text = tr(node.get("text", ""))
 	for c in choices_box.get_children():
